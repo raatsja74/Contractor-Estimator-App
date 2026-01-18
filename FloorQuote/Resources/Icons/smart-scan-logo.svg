@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Viewfinder Corners -->
+    <path d="M128 64H64V128" stroke="#14B8A6" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M384 64H448V128" stroke="#14B8A6" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M128 448H64V384" stroke="#14B8A6" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M384 448H448V384" stroke="#14B8A6" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Scanning Grid -->
+    <rect x="160" y="160" width="192" height="192" rx="12" stroke="#14B8A6" stroke-width="8" stroke-dasharray="20 15"/>
+    <path d="M256 128V384" stroke="#14B8A6" stroke-width="4" stroke-opacity="0.5"/>
+    <path d="M128 256H384" stroke="#14B8A6" stroke-width="4" stroke-opacity="0.5"/>
+    
+    <!-- Center Point -->
+    <circle cx="256" cy="256" r="12" fill="#14B8A6"/>
+</svg>

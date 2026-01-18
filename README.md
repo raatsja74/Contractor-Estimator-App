@@ -1,6 +1,6 @@
-# Contractor Estimator
+# FloorQuote
 
-A floor coating job estimator iOS app built with SwiftUI and SwiftData.
+A floor coating job quoting app built with SwiftUI and SwiftData.
 
 ## Features
 

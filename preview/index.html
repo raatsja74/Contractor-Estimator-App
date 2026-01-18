@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FloorQuote - Premium Preview</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Main Job Dashboard -->
+        <div id="main-view">
+            <header>
+                <h1>Jobs</h1>
+                <button id="add-job-btn" class="icon-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </header>
+
+            <div class="filter-bar">
+                <div class="filter-chips">
+                    <button class="chip active" data-filter="all">All</button>
+                    <button class="chip" data-filter="estimate">Estimates</button>
+                    <button class="chip" data-filter="active">Active</button>
+                    <button class="chip" data-filter="complete">Completed</button>
+                </div>
+            </div>
+
+            <div id="job-list" class="list">
+                <!-- Populated by script -->
+            </div>
+        </div>
+
+        <!-- Create Estimate Sheet -->
+        <div id="estimate-sheet" class="sheet">
+            <div class="sheet-content">
+                <header>
+                    <button id="cancel-btn" class="text-btn">Cancel</button>
+                    <h2>New Estimate</h2>
+                    <button id="save-btn" class="text-btn primary" disabled>Save</button>
+                </header>
+
+                <div class="sheet-body" style="overflow-y: auto;">
+                    <!-- AI Scan Simulation -->
+                    <div class="section" id="scan-section">
+                        <div class="section-title">AI Vision Analysis</div>
+                        <div class="ai-scan-container">
+                            <img src="https://images.unsplash.com/photo-1590479773265-7464e5d48118?auto=format&fit=crop&q=80&w=800" id="scan-image" alt="Floor Sample">
+                            <div class="scan-line"></div>
+                            <div class="scan-overlay">
+                                <div class="scan-text">Scanning Floor...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="estimate-form">
+                        <div class="section">
+                            <div class="section-title">Client Details</div>
+                            <div class="input-card">
+                                <div class="input-row">
+                                    <label>Job Name</label>
+                                    <input type="text" id="job-name" placeholder="e.g. Smith Garage" required>
+                                </div>
+                                <div class="input-row">
+                                    <label>Address</label>
+                                    <input type="text" id="address" placeholder="123 Main St" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Job Parameters</div>
+                            <div class="input-card">
+                                <div class="input-row">
+                                    <label>Square Feet</label>
+                                    <input type="number" id="sqft" placeholder="0" required>
+                                </div>
+                                <div class="input-row">
+                                    <label>Condition</label>
+                                    <select id="surface-condition">
+                                        <option value="clean">Clean</option>
+                                        <option value="stained">Stained</option>
+                                        <option value="coated">Previously Coated</option>
+                                        <option value="cracked">Cracked</option>
+                                    </select>
+                                </div>
+                                <div class="input-row">
+                                    <label>System</label>
+                                    <select id="coating-type">
+                                        <option value="solid">Solid Epoxy</option>
+                                        <option value="flake">Flake System</option>
+                                        <option value="metallic">Metallic Epoxy</option>
+                                    </select>
+                                </div>
+                                <div class="input-row" style="padding-right: 12px;">
+                                    <label>Cove Base</label>
+                                    <div class="switch" id="cove-base-toggle">
+                                        <div class="handle"></div>
+                                    </div>
+                                    <input type="checkbox" id="cove-base" style="display:none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Summary</div>
+                            <div class="summary-container" id="price-summary">
+                                <div class="summary-row">
+                                    <span>Base Rate</span>
+                                    <span id="base-rate-display">$0.00</span>
+                                </div>
+                                <div class="summary-row" id="prep-row">
+                                    <span>Prep Multiplier</span>
+                                    <span id="prep-multiplier-display">x 1.0</span>
+                                </div>
+                                <div id="summary-discounts">
+                                    <!-- Dynamic discounts added here -->
+                                </div>
+                                <div class="summary-row total">
+                                    <div style="display:flex; flex-direction:column">
+                                        <span>Total</span>
+                                        <span class="min-price-tag" id="min-price-notice" style="display:none">Minimum Price Applied</span>
+                                    </div>
+                                    <span id="total-price">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
